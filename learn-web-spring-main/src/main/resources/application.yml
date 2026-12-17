@@ -1,0 +1,4 @@
+spring:
+  profiles:
+    # 激活开发环境，加载 application-dev.yml 中的配置
+    active: dev

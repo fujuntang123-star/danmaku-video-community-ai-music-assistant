@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<!-- namespace 对应 Mapper 接口的完整名称 -->
+<mapper namespace="com.ligg.mapper.user.UserMapper">
+
+    <!-- id 对应接口中的 update 方法 -->
+    <update id="update">
+        update user
+
+        <set>
+            <!-- 只更新本次提供的资料字段 -->
+            <if test="nickname != null">
+                nickname = #{nickname},
+            </if>
+
+            <if test="sex != null">
+                sex = #{sex},
+            </if>
+
+            <if test="introduction != null">
+                introduction = #{introduction},
+            </if>
+
+            <if test="userPic != null">
+                user_pic = #{userPic},
+            </if>
+
+            <if test="updateTime != null">
+                update_time = #{updateTime},
+            </if>
+        </set>
+
+        <!-- 更新目标由业务层根据登录身份确定 -->
+        where id = #{id}
+    </update>
+
+</mapper>

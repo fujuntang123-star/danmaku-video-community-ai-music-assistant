@@ -1,0 +1,32 @@
+server:
+  port: 8082
+  address: 127.0.0.1
+
+music:
+  storage:
+    root: "${MUSIC_STORAGE_ROOT:./music}"
+
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: "${MUSICHUB_DB_URL:jdbc:mysql://127.0.0.1:3306/springweb_demo?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai}"
+    username: "${MUSICHUB_DB_USERNAME:}"
+    password: "${MUSICHUB_DB_PASSWORD:}"
+  application:
+    name: learn-gshdjua-main
+
+mybatis:
+  configuration:
+    map-underscore-to-camel-case: true
+
+ai:
+  agent:
+    base-url: http://127.0.0.1:8101
+  rag:
+    base-url: http://127.0.0.1:8091
+
+agent-tool:
+  api-key: "${AGENT_TOOL_API_KEY:}"
+
+playlist-execution:
+  api-key: "${AGENT_TASK_EXECUTION_API_KEY:}"

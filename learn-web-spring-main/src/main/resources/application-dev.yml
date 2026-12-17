@@ -1,0 +1,52 @@
+server:
+  port: 8080
+  address: 127.0.0.1
+
+spring:
+  mail:
+    host: "${SMTP_HOST:}"
+    username: "${SMTP_USERNAME:}"
+    password: "${SMTP_PASSWORD:}"
+    port: ${SMTP_PORT:587}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+  data:
+    redis:
+      host: "${REDIS_HOST:127.0.0.1}"
+      port: ${REDIS_PORT:6379}
+      password: "${REDIS_PASSWORD:}"
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: "${VIDEO_DB_URL:jdbc:mysql://127.0.0.1:3306/blibliweb?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=UTF-8}"
+    username: "${VIDEO_DB_USERNAME:}"
+    password: "${VIDEO_DB_PASSWORD:}"
+    hikari:
+      max-lifetime: 90000
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 1000MB
+      max-request-size: 1000MB
+
+mybatis:
+  configuration:
+    map-underscore-to-camel-case: true
+  mapper-locations: classpath:mapper/*.xml
+
+qiniu:
+  access-key: "${QINIU_ACCESS_KEY:}"
+  secret-key: "${QINIU_SECRET_KEY:}"
+  bucket-name: "${QINIU_BUCKET_NAME:}"
+  domain: "${QINIU_DOMAIN:}"
+  video-path: "${QINIU_VIDEO_PATH:video/}"
+
+music:
+  assistant:
+    execution-base-url: http://127.0.0.1:8082
+
+playlist-execution:
+  api-key: "${AGENT_TASK_EXECUTION_API_KEY:}"

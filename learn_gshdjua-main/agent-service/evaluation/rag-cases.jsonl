@@ -1,0 +1,5 @@
+{"id": "R001", "query": "找一下测试歌曲-星空", "expected_audio_id": 2}
+{"id": "R002", "query": "想听测试歌曲-远方", "expected_audio_id": 3}
+{"id": "R003", "query": "找一首轻快的歌", "expected_audio_id": 1}
+{"id": "R004", "query": "鹿晗唱的我们的明天现场版", "expected_audio_id": 4}
+{"id": "Rb765f4c00f9d", "query": "请帮我找到测试歌曲-星空", "expected_audio_id": 2}

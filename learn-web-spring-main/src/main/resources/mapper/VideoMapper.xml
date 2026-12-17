@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<!-- 对应 VideoMapper 接口 -->
+<mapper namespace="com.ligg.mapper.VideoMapper">
+
+    <!-- 对应接口中的 findById 方法 -->
+    <select id="findById" resultType="com.ligg.pojo.Video">
+        select
+        uv.*,
+        u.nickname,
+        u.user_pic,
+        u.introduction,
+        u.username
+        from video uv
+        join user u on uv.user_id = u.id
+        where uv.id = #{id}
+    </select>
+
+    <!-- 查询视频列表，关联发布者昵称和头像 -->
+    <select id="list" resultType="com.ligg.pojo.Video">
+        select
+        uv.*,
+        u.nickname,
+        u.user_pic
+        from video uv
+        join user u on uv.user_id = u.id
+        order by uv.update_time desc
+        limit 100
+    </select>
+</mapper>

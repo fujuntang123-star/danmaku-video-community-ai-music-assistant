@@ -1,0 +1,24 @@
+# 提供 RAG 服务的 HTTP 接口。
+fastapi>=0.110,<1.0
+
+# 在本机启动 FastAPI 服务。
+uvicorn[standard]>=0.27,<1.0
+
+# 从 MySQL 读取歌曲元数据。
+PyMySQL>=1.1,<2.0
+
+# 从 .env 加载数据库连接配置。
+python-dotenv>=1.0,<2.0
+
+# 把歌曲描述转换为语义向量。
+sentence-transformers>=2.7,<4.0
+
+# 保存和查询本机向量索引。
+faiss-cpu>=1.8,<2.0
+
+# 处理模型输出的向量数组。
+numpy>=1.26,<3.0
+
+# PyMySQL：让 Agent 记忆模块连接 MusicHub 的 MySQL 数据库。
+PyMySQL>=1.1,<2.0
+

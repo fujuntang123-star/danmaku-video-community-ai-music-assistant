@@ -1,0 +1,20 @@
+# FastAPI：提供 Python HTTP 接口。
+fastapi>=0.110,<1.0
+
+# Uvicorn：启动 FastAPI 服务。
+uvicorn[standard]>=0.27,<1.0
+
+# LangChain 基础接口。
+langchain-core>=0.3,<1.0
+
+# 通过 OpenAI 兼容接口连接 DeepSeek。
+langchain-openai>=0.3,<1.0
+
+# 从 agent-service/.env 读取配置和密钥。
+python-dotenv>=1.0,<2.0
+
+# LangGraph：用于定义和运行 Agent 工作流。
+langgraph>=0.2,<1.0
+
+# MySQL client for audit, preferences and usage.
+PyMySQL>=1.1,<2.0
